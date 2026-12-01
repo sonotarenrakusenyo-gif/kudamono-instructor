@@ -606,7 +606,7 @@ const TEXTBOOK = {
               type: 'callout',
               variant: 'tip',
               title: '甘夏と夏みかん',
-              text: '甘夏は夏みかんと同じ品種のブランド名です。旬は表のとおり<strong>メイン3月・3〜4月</strong>で覚えてください。'
+              text: '甘夏と夏みかんは<strong>同じもの</strong>（ブランド名が甘夏、分類上は夏みかん）。旬は表のとおり<strong>メイン3月・3〜4月</strong>で覚えてください。'
             },
             {
               type: 'callout',
@@ -619,53 +619,6 @@ const TEXTBOOK = {
               variant: 'tip',
               title: '通年・キウイ',
               text: 'バナナ、オレンジ、グレープフルーツ、パイナップル、アボカドは表のとおり<strong>通年</strong>です。キウイは<strong>国産</strong>は表のメイン12月・11〜3月、初夏〜秋は南半球輸入で周年並ぶことが多いです。'
-            }
-          ]
-        },
-        {
-          id: 'ch3-1',
-          title: '春（3月〜5月）の旬果物',
-          tags: ['重要'],
-          blocks: [
-            {
-              type: 'callout',
-              variant: 'important',
-              title: '甘夏と夏みかん',
-              text: '別名ではなく<strong>同じもの</strong>です（ブランド・品種名が甘夏、分類上は夏みかん）。3月と4月の両方に「甘夏」と書く必要はなく、<strong>3〜4月</strong>と1語で覚えてください。'
-            },
-            {
-              type: 'calendar',
-              season: '春',
-              months: [
-                {
-                  month: 3,
-                  fruits: [
-                    { label: '甘夏', span: '3〜4月' },
-                    'はるみ',
-                    'せとか',
-                    { label: 'キウイ', badge: '国産終盤' },
-                    { label: 'イチゴ', span: '3〜5月' }
-                  ]
-                },
-                {
-                  month: 4,
-                  fruits: [
-                    '清見オレンジ',
-                    { label: 'ビワ', badge: 'ハウス', span: '4〜6月' },
-                    { label: 'イチゴ', badge: '終盤' }
-                  ],
-                  continues: ['甘夏']
-                },
-                {
-                  month: 5,
-                  fruits: [
-                    { label: 'ビワ', badge: '露地' },
-                    { label: '温室メロン' },
-                    { label: 'サクランボ', badge: '温室', span: '5〜6月' }
-                  ],
-                  continues: ['甘夏', 'イチゴ']
-                }
-              ]
             }
           ]
         }
