@@ -528,7 +528,7 @@ const TEXTBOOK = {
     {
       id: 'ch3',
       number: 3,
-      title: '1月から12月までの旬カレンダーと代表果物',
+      title: '果物の旬（一般果物一覧）',
       icon: '📅',
       sections: [
         {
@@ -538,7 +538,7 @@ const TEXTBOOK = {
           blocks: [
             {
               type: 'lead',
-              text: '旬は<strong>下の一覧表だけ</strong>覚えれば十分です。「メイン」は<strong>その果物を思い浮かべたときの旬の中心の1ヶ月</strong>（必ず「幅」の期間の中に入る月）、「幅」は旬として答える月の範囲です。月別カレンダーは品種・促成などの補足用で、表に載せない栽培区分は暗記不要です。'
+              text: '旬は<strong>下の一覧表だけ</strong>覚えれば十分です。「メイン」は<strong>その果物を思い浮かべたときの旬の中心の1ヶ月</strong>（必ず「幅」の期間の中に入る月）、「幅」は旬として答える月の範囲です。'
             },
             {
               type: 'callout',
@@ -600,7 +600,7 @@ const TEXTBOOK = {
               type: 'callout',
               variant: 'important',
               title: 'イチゴの旬',
-              text: '表は<strong>メイン3月・幅3〜5月</strong>だけ覚えればOKです（3月から本格化、4月がピーク感、5月は終盤）。冬に店頭にある促成イチゴはカレンダー補足にとどめ、試験の「イチゴの旬」は春で答えます。'
+              text: '表は<strong>メイン3月・幅3〜5月</strong>だけ覚えればOKです（3月から本格化、4月がピーク感、5月は終盤）。試験の「イチゴの旬」は春で答えます。'
             },
             {
               type: 'callout',
@@ -617,8 +617,8 @@ const TEXTBOOK = {
             {
               type: 'callout',
               variant: 'tip',
-              title: '月別カレンダーについて',
-              text: '各季節のカレンダーは、この表の詳細や品種名の<strong>補足</strong>です。カレンダーの「継続」や5月まで残る果物まで暗記する必要はありません。'
+              title: '通年・キウイ',
+              text: 'バナナ、オレンジ、グレープフルーツ、パイナップル、アボカドは表のとおり<strong>通年</strong>です。キウイは<strong>国産</strong>は表のメイン12月・11〜3月、初夏〜秋は南半球輸入で周年並ぶことが多いです。'
             }
           ]
         },
@@ -666,154 +666,6 @@ const TEXTBOOK = {
                   continues: ['甘夏', 'イチゴ']
                 }
               ]
-            }
-          ]
-        },
-        {
-          id: 'ch3-2',
-          title: '夏（6月〜8月）の旬果物',
-          tags: ['重要'],
-          blocks: [
-            {
-              type: 'calendar',
-              season: '夏',
-              months: [
-                {
-                  month: 6,
-                  fruits: [
-                    { label: 'サクランボ', badge: '佐藤錦など' },
-                    'ウメ',
-                    'アンズ',
-                    'ハウスみかん',
-                    'ビワ',
-                    { label: 'アセロラ', badge: '国産・沖縄など', span: '5〜8月' }
-                  ]
-                },
-                {
-                  month: 7,
-                  fruits: [
-                    { label: 'モモ', badge: '白鳳など', span: '7〜8月' },
-                    { label: 'スイカ', span: '7〜8月' },
-                    'メロン',
-                    'スモモ',
-                    'ブルーベリー'
-                  ]
-                },
-                {
-                  month: 8,
-                  fruits: [
-                    { label: 'モモ', badge: '晩生種' },
-                    { label: 'ブドウ', badge: 'デラウェア・巨峰' },
-                    { label: '和梨', badge: '幸水' },
-                    'マンゴー',
-                    { label: 'グァバ', badge: '国産・沖縄・奄美', span: '8〜9月' }
-                  ],
-                  continues: ['スイカ', 'アセロラ']
-                }
-              ]
-            }
-          ]
-        },
-        {
-          id: 'ch3-3',
-          title: '秋（9月〜11月）の旬果物',
-          tags: ['重要'],
-          blocks: [
-            {
-              type: 'calendar',
-              season: '秋',
-              months: [
-                {
-                  month: 9,
-                  fruits: [
-                    { label: '和梨', badge: '豊水・二十世紀' },
-                    { label: 'ブドウ', badge: 'シャインマスカット・ピオーネ' },
-                    'イチジク',
-                    '栗',
-                    'プルーン'
-                  ]
-                },
-                {
-                  month: 10,
-                  fruits: [
-                    { label: 'カキ', badge: '富有・平核無' },
-                    { label: 'リンゴ', badge: 'つがる・秋映など', span: '10〜12月' },
-                    { label: '和梨', badge: '新高' },
-                    { label: '温州みかん', badge: '極早生', span: '10〜1月' }
-                  ]
-                },
-                {
-                  month: 11,
-                  fruits: [
-                    { label: 'リンゴ', badge: 'ふじ' },
-                    { label: '温州みかん', badge: '早生' },
-                    { label: '洋梨', badge: 'ラ・フランス' },
-                    { label: 'キウイ', badge: '国産収穫', span: '11〜3月' }
-                  ],
-                  continues: ['リンゴ', '温州みかん']
-                }
-              ]
-            }
-          ]
-        },
-        {
-          id: 'ch3-4',
-          title: '冬（12月〜2月）の旬果物',
-          tags: ['重要'],
-          blocks: [
-            {
-              type: 'calendar',
-              season: '冬',
-              months: [
-                {
-                  month: 12,
-                  fruits: [
-                    { label: '洋梨', badge: 'ル・レクチェ' },
-                    { label: 'イチゴ', badge: 'クリスマス需要' },
-                    'ユズ'
-                  ],
-                  continues: ['リンゴ', '温州みかん', 'キウイ']
-                },
-                {
-                  month: 1,
-                  fruits: [
-                    { label: '温州みかん', badge: '晩生・青島' },
-                    'ポンカン',
-                    { label: 'イチゴ', badge: '促成' },
-                    '伊予柑',
-                    'レモン'
-                  ],
-                  continues: ['リンゴ', 'キウイ']
-                },
-                {
-                  month: 2,
-                  fruits: [
-                    'ハッサク',
-                    'いよかん',
-                    { label: 'デコポン', badge: '不知火' },
-                    '金柑',
-                    'ネーブルオレンジ'
-                  ],
-                  continues: ['温州みかん', 'キウイ']
-                }
-              ]
-            }
-          ]
-        },
-        {
-          id: 'ch3-5',
-          title: '通年流通果物と輸入果物の役割',
-          tags: ['重要'],
-          blocks: [
-            {
-              type: 'callout',
-              variant: 'tip',
-              title: '通年流通果物',
-              text: 'バナナ、グレープフルーツ、オレンジ、パイナップル、アボカド'
-            },
-            {
-              type: 'paragraph',
-              text: 'キウイフルーツは冬〜春は日本産、初夏〜秋は南半球産が輸入され周年供給される。'
             }
           ]
         }
@@ -868,7 +720,7 @@ const TEXTBOOK = {
               type: 'callout',
               variant: 'tip',
               title: '梨（和梨・西洋梨）：余裕があれば',
-              text: '和梨の代表品種：幸水・豊水・新高。旬の目安：幸水＝8月、豊水・二十世紀＝9月、新高＝10月、ラ・フランス＝11月、ル・レクチェ＝12月（第3章の旬カレンダー参照）。'
+              text: '和梨の代表品種：幸水・豊水・新高。旬の目安：幸水＝8月、豊水・二十世紀＝9月、新高＝10月、ラ・フランス＝11月、ル・レクチェ＝12月（第3章「和梨」「洋梨」の行を参照）。'
             },
             {
               type: 'callout',
