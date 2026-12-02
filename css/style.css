@@ -877,7 +877,8 @@ rt {
 
 .taste-scale-track-wrap {
   position: relative;
-  padding: 3.25rem 0.35rem 3.25rem;
+  min-height: 10.5rem;
+  padding: 4.5rem 0.5rem 4.75rem;
 }
 
 .taste-scale-track {
@@ -912,8 +913,9 @@ rt {
   display: flex;
   flex-direction: column;
   align-items: center;
-  max-width: 5.5rem;
+  max-width: min(7.25rem, 14vw);
   text-align: center;
+  z-index: calc(1 + var(--label-tier, 0));
 }
 
 .taste-scale-dot {
@@ -934,21 +936,23 @@ rt {
 .taste-scale-marker-label {
   position: absolute;
   left: 50%;
-  transform: translateX(-50%);
+  transform: translateX(calc(-50% + var(--label-shift, 0px)));
   font-size: 0.72rem;
   font-weight: 600;
   line-height: 1.35;
   color: var(--color-text);
   width: max-content;
-  max-width: 6.5rem;
+  max-width: 7.5rem;
+  overflow-wrap: anywhere;
+  word-break: keep-all;
 }
 
 .taste-scale-marker-label--above {
-  bottom: calc(100% + 6px);
+  bottom: calc(100% + 8px + var(--label-tier, 0) * 1.35rem);
 }
 
 .taste-scale-marker-label--below {
-  top: calc(100% + 6px);
+  top: calc(100% + 8px + var(--label-tier, 0) * 1.35rem);
 }
 
 .taste-scale-marker-name {
@@ -957,29 +961,90 @@ rt {
 
 .taste-scale-marker-hint {
   display: block;
-  font-size: 0.65rem;
+  font-size: 0.62rem;
   font-weight: 500;
   color: var(--color-text-muted);
+  line-height: 1.3;
+  margin-top: 0.1rem;
+}
+
+.taste-scale-compact-legend {
+  display: none;
+  list-style: none;
+  margin: 1rem 0 0;
+  padding: 0.75rem 0.85rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  background: var(--color-bg-warm);
+  gap: 0.5rem 0.65rem;
+}
+
+.taste-scale-compact-item {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  grid-template-rows: auto auto;
+  column-gap: 0.5rem;
+  row-gap: 0.1rem;
+  align-items: center;
+  font-size: 0.82rem;
+}
+
+.taste-scale-compact-item .taste-scale-dot--compact {
+  grid-row: 1 / span 2;
+  align-self: center;
+  width: 11px;
+  height: 11px;
+}
+
+.taste-scale-compact-name {
+  font-weight: 700;
+  color: var(--color-primary-dark);
+  line-height: 1.35;
+}
+
+.taste-scale-compact-hint {
+  grid-column: 2;
+  font-size: 0.72rem;
+  color: var(--color-text-muted);
+  line-height: 1.3;
 }
 
 .taste-scale-figure .chart-caption {
   border-left-color: var(--color-exam);
 }
 
-@media (max-width: 640px) {
+@media (max-width: 720px) {
   .taste-scale-track-wrap {
-    padding: 2.75rem 0.15rem 4.5rem;
+    min-height: 3.5rem;
+    padding: 1.75rem 0.35rem 1.5rem;
+  }
+
+  .taste-scale-marker-label {
+    display: none;
+  }
+
+  .taste-scale-compact-legend {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .taste-scale-ends {
+    font-size: 0.85rem;
+  }
+}
+
+@media (min-width: 721px) and (max-width: 900px) {
+  .taste-scale-track-wrap {
+    padding: 4.25rem 0.35rem 4.5rem;
   }
 
   .taste-scale-marker-label {
     font-size: 0.68rem;
-    max-width: 4.75rem;
+    max-width: 5.75rem;
   }
 
-  .taste-scale-marker-label--above,
-  .taste-scale-marker-label--below {
-    bottom: auto;
-    top: calc(100% + 6px);
+  .taste-scale-marker-hint {
+    font-size: 0.58rem;
   }
 }
 

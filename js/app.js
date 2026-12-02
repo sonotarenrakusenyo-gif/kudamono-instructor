@@ -342,6 +342,38 @@
     }).join('')}</div>`;
   }
 
+  /** 甘酸スケール：近接マーカーのラベル衝突を避ける配置 */
+  function planTasteScaleMarkers(items) {
+    const COLLISION_PCT = 11;
+    const planned = items.map((item, i) => ({
+      item,
+      pos: Math.min(100, Math.max(0, Number(item.position))),
+      lane: i % 2 === 0 ? 'above' : 'below',
+      shiftPx: 0,
+      tier: 0,
+    }));
+
+    const sorted = [...planned].sort((a, b) => a.pos - b.pos);
+    for (let i = 0; i < sorted.length - 1; i++) {
+      const a = sorted[i];
+      const b = sorted[i + 1];
+      const gap = b.pos - a.pos;
+      if (gap >= COLLISION_PCT) continue;
+
+      if (a.lane === b.lane) {
+        b.lane = a.lane === 'above' ? 'below' : 'above';
+      }
+      const nudge = Math.min(20, Math.max(5, Math.round((COLLISION_PCT - gap) * 2.8)));
+      a.shiftPx -= nudge;
+      b.shiftPx += nudge;
+
+      if (a.lane === b.lane) {
+        b.tier = Math.max(b.tier, a.tier + 1);
+      }
+    }
+    return planned;
+  }
+
   function renderNutritionCompare(block) {
     const nutrients = block.nutrients || [];
     const maxByKey = {};
@@ -421,28 +453,44 @@
       case 'tasteScale': {
         const leftLabel = block.leftLabel || '酸っぱい';
         const rightLabel = block.rightLabel || '甘い';
-        const ariaSummary = block.items
-          .map((item) => `${item.label}は${leftLabel}と${rightLabel}の間のおおよそ${item.position}%付近`)
+        const planned = planTasteScaleMarkers(block.items || []);
+        const ariaSummary = planned
+          .map((p) => `${p.item.label}は${leftLabel}と${rightLabel}の間のおおよそ${p.pos}%付近`)
           .join('、');
         const captionHtml = block.caption
           ? `<figcaption class="chart-caption">${fg(block.caption)}</figcaption>`
           : '';
-        const markersHtml = block.items.map((item, i) => {
-          const pos = Math.min(100, Math.max(0, Number(item.position)));
-          const labelClass = i % 2 === 0 ? 'taste-scale-marker-label--above' : 'taste-scale-marker-label--below';
+        const markersHtml = planned.map((p) => {
+          const item = p.item;
+          const labelClass = p.lane === 'above'
+            ? 'taste-scale-marker-label--above'
+            : 'taste-scale-marker-label--below';
           const hintHtml = item.hint
-            ? `<span class="taste-scale-marker-hint">${fg(item.hint)}</span>`
+            ? `<span class="taste-scale-marker-hint">${esc(item.hint)}</span>`
             : '';
           const dotClass = item.tone ? `taste-scale-dot--${esc(item.tone)}` : '';
-          return `<div class="taste-scale-marker" style="--marker-pos:${pos}%" role="listitem">
+          const labelStyle = `--label-shift:${p.shiftPx}px;--label-tier:${p.tier}`;
+          return `<div class="taste-scale-marker" style="--marker-pos:${p.pos}%;${labelStyle}" role="listitem">
               <span class="taste-scale-dot ${dotClass}" aria-hidden="true"></span>
-              <div class="taste-scale-marker-label ${labelClass}">
-                <span class="taste-scale-marker-name">${fgPlain(item.label)}</span>
+              <div class="taste-scale-marker-label ${labelClass}" style="${labelStyle}">
+                <span class="taste-scale-marker-name">${esc(item.label)}</span>
                 ${hintHtml}
               </div>
-              <span class="visually-hidden">${fgPlain(item.label)}：${leftLabel}から${rightLabel}へ${pos}%付近（目安）</span>
+              <span class="visually-hidden">${esc(item.label)}：${leftLabel}から${rightLabel}へ${p.pos}%付近（目安）</span>
             </div>`;
         }).join('');
+        const compactLegendHtml = [...planned]
+          .sort((a, b) => a.pos - b.pos)
+          .map((p) => {
+            const item = p.item;
+            const dotClass = item.tone ? `taste-scale-dot--${esc(item.tone)}` : '';
+            return `<li class="taste-scale-compact-item">
+              <span class="taste-scale-dot taste-scale-dot--compact ${dotClass}" aria-hidden="true"></span>
+              <span class="taste-scale-compact-name">${esc(item.label)}</span>
+              ${item.hint ? `<span class="taste-scale-compact-hint">${esc(item.hint)}</span>` : ''}
+            </li>`;
+          })
+          .join('');
         return `<figure class="taste-scale-figure">
           <h3 class="block-title">${fgPlain(block.title)}</h3>
           <div class="taste-scale" role="img" aria-label="${esc(ariaSummary)}">
@@ -454,6 +502,7 @@
               <div class="taste-scale-track" aria-hidden="true"></div>
               <div class="taste-scale-markers" role="list">${markersHtml}</div>
             </div>
+            <ol class="taste-scale-compact-legend" aria-label="品種と味の目安（一覧）">${compactLegendHtml}</ol>
           </div>
           ${captionHtml}
         </figure>`;
