@@ -418,6 +418,46 @@
             </div>`).join('')}
         </div>${captionHtml}`;
       }
+      case 'tasteScale': {
+        const leftLabel = block.leftLabel || '酸っぱい';
+        const rightLabel = block.rightLabel || '甘い';
+        const ariaSummary = block.items
+          .map((item) => `${item.label}は${leftLabel}と${rightLabel}の間のおおよそ${item.position}%付近`)
+          .join('、');
+        const captionHtml = block.caption
+          ? `<figcaption class="chart-caption">${fg(block.caption)}</figcaption>`
+          : '';
+        const markersHtml = block.items.map((item, i) => {
+          const pos = Math.min(100, Math.max(0, Number(item.position)));
+          const labelClass = i % 2 === 0 ? 'taste-scale-marker-label--above' : 'taste-scale-marker-label--below';
+          const hintHtml = item.hint
+            ? `<span class="taste-scale-marker-hint">${fg(item.hint)}</span>`
+            : '';
+          const dotClass = item.tone ? `taste-scale-dot--${esc(item.tone)}` : '';
+          return `<div class="taste-scale-marker" style="--marker-pos:${pos}%" role="listitem">
+              <span class="taste-scale-dot ${dotClass}" aria-hidden="true"></span>
+              <div class="taste-scale-marker-label ${labelClass}">
+                <span class="taste-scale-marker-name">${fgPlain(item.label)}</span>
+                ${hintHtml}
+              </div>
+              <span class="visually-hidden">${fgPlain(item.label)}：${leftLabel}から${rightLabel}へ${pos}%付近（目安）</span>
+            </div>`;
+        }).join('');
+        return `<figure class="taste-scale-figure">
+          <h3 class="block-title">${fgPlain(block.title)}</h3>
+          <div class="taste-scale" role="img" aria-label="${esc(ariaSummary)}">
+            <div class="taste-scale-ends">
+              <span class="taste-scale-end taste-scale-end--sour">${fgPlain(leftLabel)}</span>
+              <span class="taste-scale-end taste-scale-end--sweet">${fgPlain(rightLabel)}</span>
+            </div>
+            <div class="taste-scale-track-wrap">
+              <div class="taste-scale-track" aria-hidden="true"></div>
+              <div class="taste-scale-markers" role="list">${markersHtml}</div>
+            </div>
+          </div>
+          ${captionHtml}
+        </figure>`;
+      }
       case 'cards':
         return `${block.title ? `<h3 class="block-title">${fgPlain(block.title)}</h3>` : ''}<div class="info-cards">${block.items.map(card => `
           <div class="info-card ${card.color}">

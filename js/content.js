@@ -1052,6 +1052,21 @@ const TEXTBOOK = {
               ]
             },
             {
+              type: 'tasteScale',
+              title: '店頭・味のイメージ目安（甘さ ⇔ 酸味のバランス）',
+              leftLabel: '酸っぱい',
+              rightLabel: '甘い',
+              caption: '※科学計測の糖度（ブリックス）順ではありません。上の表の「味・食感」の説明を、店頭で体感しやすい<strong>甘酸のイメージ</strong>として整理した目安です。ピオーネは甘みが強くても<strong>スッキリした酸味</strong>が立つため、酸味少なめのシャインマスカットより酸側に寄せています。',
+              items: [
+                { label: 'ピオーネ', tone: 'black', position: 42, hint: '甘み＋爽快な酸味' },
+                { label: '巨峰', tone: 'black', position: 52, hint: '甘酸バランス' },
+                { label: 'ナガノパープル', tone: 'black', position: 66, hint: '爽やかな甘み' },
+                { label: 'デラウェア', tone: 'black', position: 74, hint: '小粒・凝縮甘み' },
+                { label: 'シャインマスカット', tone: 'green', position: 84, hint: '酸味少なめ' },
+                { label: 'クイーンルージュ', tone: 'red', position: 93, hint: '極上の甘み' }
+              ]
+            },
+            {
               type: 'callout',
               variant: 'important',
               title: '試験：交配（ブドウ）',

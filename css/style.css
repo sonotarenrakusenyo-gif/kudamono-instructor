@@ -832,6 +832,157 @@ rt {
   line-height: 1.6;
 }
 
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Taste scale (味の甘酸イメージ) */
+.taste-scale-figure {
+  margin: 1.5rem 0 0.25rem;
+}
+
+.taste-scale-figure .block-title {
+  margin-bottom: 0.75rem;
+}
+
+.taste-scale {
+  padding: 0.5rem 0.25rem 0;
+}
+
+.taste-scale-ends {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.taste-scale-end--sour {
+  color: #6c3483;
+}
+
+.taste-scale-end--sweet {
+  color: var(--color-accent);
+}
+
+.taste-scale-track-wrap {
+  position: relative;
+  padding: 3.25rem 0.35rem 3.25rem;
+}
+
+.taste-scale-track {
+  height: 14px;
+  border-radius: 999px;
+  background: linear-gradient(
+    90deg,
+    #d7bde2 0%,
+    #e8daef 22%,
+    #f9e79f 55%,
+    #f5cba7 78%,
+    #f0b27a 100%
+  );
+  border: 1px solid rgba(142, 68, 173, 0.25);
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.06);
+}
+
+.taste-scale-markers {
+  position: absolute;
+  left: 0.35rem;
+  right: 0.35rem;
+  top: 0;
+  bottom: 0;
+  pointer-events: none;
+}
+
+.taste-scale-marker {
+  position: absolute;
+  left: var(--marker-pos);
+  top: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 5.5rem;
+  text-align: center;
+}
+
+.taste-scale-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 2px solid var(--color-surface);
+  box-shadow: 0 0 0 2px var(--color-exam), 0 2px 6px rgba(142, 68, 173, 0.35);
+  background: var(--color-exam);
+  flex-shrink: 0;
+  z-index: 1;
+}
+
+.taste-scale-dot--green { background: #7cb342; box-shadow: 0 0 0 2px var(--color-exam), 0 2px 6px rgba(124, 179, 66, 0.35); }
+.taste-scale-dot--black { background: #4a235a; }
+.taste-scale-dot--red { background: #c0392b; }
+
+.taste-scale-marker-label {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 0.72rem;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--color-text);
+  width: max-content;
+  max-width: 6.5rem;
+}
+
+.taste-scale-marker-label--above {
+  bottom: calc(100% + 6px);
+}
+
+.taste-scale-marker-label--below {
+  top: calc(100% + 6px);
+}
+
+.taste-scale-marker-name {
+  display: block;
+}
+
+.taste-scale-marker-hint {
+  display: block;
+  font-size: 0.65rem;
+  font-weight: 500;
+  color: var(--color-text-muted);
+}
+
+.taste-scale-figure .chart-caption {
+  border-left-color: var(--color-exam);
+}
+
+@media (max-width: 640px) {
+  .taste-scale-track-wrap {
+    padding: 2.75rem 0.15rem 4.5rem;
+  }
+
+  .taste-scale-marker-label {
+    font-size: 0.68rem;
+    max-width: 4.75rem;
+  }
+
+  .taste-scale-marker-label--above,
+  .taste-scale-marker-label--below {
+    bottom: auto;
+    top: calc(100% + 6px);
+  }
+}
+
 /* Nutrition compare (第2章) */
 .nutrition-compare { margin: 1.25rem 0; }
 
