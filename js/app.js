@@ -158,10 +158,10 @@
         </ul>
       </div>
       ${ch.sections.map((sec, i) => renderSectionBlock(ch, sec, i)).join('')}
-      <div class="section-nav">
+      <div class="section-nav section-nav--chapter-footer">
         <a class="nav-btn" href="#" data-nav="home">🏠 トップに戻る</a>
         ${getAdjacentChapter(chapterId, -1)}
-        ${getAdjacentChapter(chapterId, 1)}
+        ${getAdjacentChapter(chapterId, 1, { emphasize: true })}
       </div>
     `;
 
@@ -186,8 +186,7 @@
       ${renderSectionBlock(ch, sec, secIdx)}
       <div class="section-nav">
         <a class="nav-btn" href="#" data-nav="chapter" data-chapter="${chapterId}">📖 第${ch.number}章に戻る</a>
-        ${secIdx > 0 ? `<a class="nav-btn" href="#" data-nav="section" data-chapter="${chapterId}" data-section="${ch.sections[secIdx - 1].id}">← 前の項目</a>` : ''}
-        ${secIdx < ch.sections.length - 1 ? `<a class="nav-btn" href="#" data-nav="section" data-chapter="${chapterId}" data-section="${ch.sections[secIdx + 1].id}">次の項目 →</a>` : ''}
+        ${renderSectionStepNav(ch, secIdx, { prevLabel: '← 前の項目', nextLabel: '次の項目 →' })}
       </div>
     `;
 
@@ -214,8 +213,7 @@
         </div>
         <div class="section-nav">
           <a class="nav-btn" href="#" data-nav="chapter" data-chapter="${ch.id}">📖 第${ch.number}章に戻る</a>
-          ${idx > 0 ? `<a class="nav-btn" href="#" data-nav="section" data-chapter="${ch.id}" data-section="${ch.sections[idx - 1].id}">← 前へ</a>` : ''}
-          ${idx < ch.sections.length - 1 ? `<a class="nav-btn" href="#" data-nav="section" data-chapter="${ch.id}" data-section="${ch.sections[idx + 1].id}">次へ →</a>` : ''}
+          ${renderSectionStepNav(ch, idx)}
         </div>
       </article>
     `;
@@ -651,12 +649,41 @@
     });
   }
 
-  function getAdjacentChapter(chapterId, dir) {
+  /** 節の「前へ／次へ」。最終節の次は次の章へ。 */
+  function renderSectionStepNav(ch, secIdx, labels = {}) {
+    const prevLabel = labels.prevLabel || '← 前へ';
+    const nextLabel = labels.nextLabel || '次へ →';
+  const parts = [];
+    if (secIdx > 0) {
+      const prev = ch.sections[secIdx - 1];
+      parts.push(
+        `<a class="nav-btn" href="#" data-nav="section" data-chapter="${ch.id}" data-section="${prev.id}">${prevLabel}</a>`
+      );
+    } else {
+      parts.push(getAdjacentChapter(ch.id, -1));
+    }
+    if (secIdx < ch.sections.length - 1) {
+      const next = ch.sections[secIdx + 1];
+      parts.push(
+        `<a class="nav-btn" href="#" data-nav="section" data-chapter="${ch.id}" data-section="${next.id}">${nextLabel}</a>`
+      );
+    } else {
+      const nextCh = getAdjacentChapter(ch.id, 1, { emphasize: true });
+      if (nextCh) parts.push(nextCh);
+    }
+    return parts.join('');
+  }
+
+  function getAdjacentChapter(chapterId, dir, opts = {}) {
+    const { emphasize = false } = opts;
     const idx = TEXTBOOK.chapters.findIndex(c => c.id === chapterId);
     const adj = TEXTBOOK.chapters[idx + dir];
     if (!adj) return '';
-    const label = dir < 0 ? `← 第${adj.number}章` : `第${adj.number}章 →`;
-    return `<a class="nav-btn" href="#" data-nav="chapter" data-chapter="${adj.id}">${label}</a>`;
+    const extraClass = emphasize && dir > 0 ? ' nav-btn--chapter-next' : '';
+    const label = dir < 0
+      ? `← 前の章（第${adj.number}章）`
+      : `次の章へ（第${adj.number}章）→`;
+    return `<a class="nav-btn${extraClass}" href="#" data-nav="chapter" data-chapter="${adj.id}">${label}</a>`;
   }
 
   // ===== Sidebar mobile =====

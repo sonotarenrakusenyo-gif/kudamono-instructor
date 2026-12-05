@@ -564,6 +564,23 @@ rt {
   transition: all 0.15s;
 }
 
+.nav-btn--chapter-next {
+  font-weight: 700;
+  background: var(--color-primary);
+  color: #fff;
+  border-color: var(--color-primary);
+}
+
+.nav-btn--chapter-next:hover {
+  background: var(--color-primary-dark);
+  color: #fff;
+  border-color: var(--color-primary-dark);
+}
+
+.section-nav--chapter-footer {
+  margin-top: 2rem;
+}
+
 .nav-btn:hover {
   background: var(--color-primary);
   color: white;
