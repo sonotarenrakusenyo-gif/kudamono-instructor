@@ -158,10 +158,14 @@
         </ul>
       </div>
       ${ch.sections.map((sec, i) => renderSectionBlock(ch, sec, i)).join('')}
+      ${renderChapterNextCta(chapterId)}
       <div class="section-nav section-nav--chapter-footer">
-        <a class="nav-btn" href="#" data-nav="home">🏠 トップに戻る</a>
-        ${getAdjacentChapter(chapterId, -1)}
-        ${getAdjacentChapter(chapterId, 1, { emphasize: true })}
+        <h3 class="section-nav-footer-title">章の移動</h3>
+        <div class="section-nav-footer-grid">
+          <a class="nav-btn" href="#" data-nav="home">🏠 トップに戻る</a>
+          ${getAdjacentChapter(chapterId, -1)}
+          ${getAdjacentChapter(chapterId, 1, { emphasize: true })}
+        </div>
       </div>
     `;
 
@@ -184,10 +188,11 @@
         <h1>${fgPlain(ch.title)}</h1>
       </div>
       ${renderSectionBlock(ch, sec, secIdx)}
-      <div class="section-nav">
-        <a class="nav-btn" href="#" data-nav="chapter" data-chapter="${chapterId}">📖 第${ch.number}章に戻る</a>
-        ${renderSectionStepNav(ch, secIdx, { prevLabel: '← 前の項目', nextLabel: '次の項目 →' })}
-      </div>
+      ${secIdx >= ch.sections.length - 1 ? renderChapterNextCta(chapterId) : ''}
+      ${renderSectionNavBar(
+        `<a class="nav-btn" href="#" data-nav="chapter" data-chapter="${chapterId}">📖 第${ch.number}章に戻る</a>`,
+        renderSectionStepNav(ch, secIdx, { prevLabel: '← 前の項目', nextLabel: '次の項目 →' })
+      )}
     `;
 
     bindSectionEvents(ch);
@@ -211,10 +216,11 @@
         <div class="section-content">
           ${sec.blocks.map(renderBlock).join('')}
         </div>
-        <div class="section-nav">
-          <a class="nav-btn" href="#" data-nav="chapter" data-chapter="${ch.id}">📖 第${ch.number}章に戻る</a>
-          ${renderSectionStepNav(ch, idx)}
-        </div>
+        ${idx >= ch.sections.length - 1 ? renderChapterNextCta(ch.id) : ''}
+        ${renderSectionNavBar(
+          `<a class="nav-btn" href="#" data-nav="chapter" data-chapter="${ch.id}">📖 第${ch.number}章に戻る</a>`,
+          renderSectionStepNav(ch, idx)
+        )}
       </article>
     `;
   }
@@ -649,6 +655,26 @@
     });
   }
 
+  function renderSectionNavBar(startHtml, stepNavHtml) {
+    return `
+      <div class="section-nav">
+        <div class="section-nav-start">${startHtml}</div>
+        <div class="section-nav-steps">${stepNavHtml}</div>
+      </div>`;
+  }
+
+  function renderChapterNextCta(chapterId) {
+    const idx = TEXTBOOK.chapters.findIndex(c => c.id === chapterId);
+    const adj = TEXTBOOK.chapters[idx + 1];
+    if (!adj) return '';
+    const btn = getAdjacentChapter(chapterId, 1, { emphasize: true, large: true });
+    return `
+      <div class="chapter-next-cta">
+        <p class="chapter-next-cta-lead">この章の内容は以上です</p>
+        ${btn}
+      </div>`;
+  }
+
   /** 節の「前へ／次へ」。最終節の次は次の章へ。 */
   function renderSectionStepNav(ch, secIdx, labels = {}) {
     const prevLabel = labels.prevLabel || '← 前へ';
@@ -675,15 +701,18 @@
   }
 
   function getAdjacentChapter(chapterId, dir, opts = {}) {
-    const { emphasize = false } = opts;
+    const { emphasize = false, large = false } = opts;
     const idx = TEXTBOOK.chapters.findIndex(c => c.id === chapterId);
     const adj = TEXTBOOK.chapters[idx + dir];
     if (!adj) return '';
-    const extraClass = emphasize && dir > 0 ? ' nav-btn--chapter-next' : '';
+    const extraClass = [
+      emphasize && dir > 0 ? 'nav-btn--chapter-next' : '',
+      large ? 'nav-btn--chapter-next-lg' : '',
+    ].filter(Boolean).join(' ');
     const label = dir < 0
       ? `← 前の章（第${adj.number}章）`
-      : `次の章へ（第${adj.number}章）→`;
-    return `<a class="nav-btn${extraClass}" href="#" data-nav="chapter" data-chapter="${adj.id}">${label}</a>`;
+      : `次の章へ（第${adj.number}章：${fgPlain(adj.title)}）→`;
+    return `<a class="nav-btn${extraClass ? ` ${extraClass}` : ''}" href="#" data-nav="chapter" data-chapter="${adj.id}">${label}</a>`;
   }
 
   // ===== Sidebar mobile =====
