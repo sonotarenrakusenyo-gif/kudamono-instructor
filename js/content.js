@@ -689,11 +689,7 @@ const TEXTBOOK = {
             { type: 'lead', text: '「第1位はどこ？」は試験の定番問題。主要品目の1位県を確実に暗記しましょう。順位・%は農林水産省<strong>作物統計調査・作況調査（果樹）</strong>の<strong>令和7年産概数</strong>（収穫量ベース）に基づきます。' },
             {
               type: 'ranking',
-<<<<<<< Updated upstream
-              caption: '調査年：令和7年産（農林水産省概数。品目ごとに2026年1〜11月公表・令和8年5〜11月表記あり。確報は令和8年12月予定）。表中の%は<strong>収穫量</strong>の全国比（概数）。温州みかん行は「普通温州」の収穫量順位。スイカ・メロン・マンゴーは果樹統計外のため<strong>試験・販売慣行の順位目安</strong>（更新なし）。出典：https://www.maff.go.jp/j/tokei/kouhyou/sakumotu/sakkyou_kazyu/',
-=======
-              caption: '調査年：令和7年産（農林水産省概数。品目ごとに2026年1〜11月公表・令和8年5〜11月表記あり。確報は令和8年12月予定）。統計の<strong>みかん</strong>＝温州みかん（早生＋普通の合計・みかん計）。スイカ・メロン・マンゴーは統計品目外のため従来の目安（更新なし）。出典：https://www.maff.go.jp/j/tokei/kouhyou/sakumotu/sakkyou_kazyu/',
->>>>>>> Stashed changes
+              caption: '調査年：令和7年産（農林水産省概数。品目ごとに2026年1〜11月公表・令和8年5〜11月表記あり。確報は令和8年12月予定）。表中の%は<strong>収穫量</strong>の全国比（概数）。統計の<strong>みかん</strong>＝温州みかん（早生＋普通の合計・みかん計）。普通温州のみは2行目。スイカ・メロン・マンゴーは果樹統計外のため<strong>試験・販売慣行の順位目安</strong>（更新なし）。出典：https://www.maff.go.jp/j/tokei/kouhyou/sakumotu/sakkyou_kazyu/',
               items: [
                 { fruit: 'リンゴ', rank1: '青森県（約61%）', rank2: '長野県（約18%）', rank3: '岩手県（約5%）', varieties: 'ふじ、王林、つがる、シナノゴールド' },
                 { fruit: 'ブドウ', rank1: '山梨県（約26%）', rank2: '長野県（約20%）', rank3: '岡山県（約9%）', varieties: 'シャインマスカット、巨峰、ピオーネ、甲州（収穫量4位目安：山形・約8%）' },
