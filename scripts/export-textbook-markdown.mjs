@@ -68,30 +68,40 @@ function mdTable(headers, rows) {
 function diagramSvgToMarkdown(svg) {
   if (!svg) return '';
   const lines = [];
-  const columns = [
+
+  if (svg.includes('jam-triangle')) {
+    const elements = [
+      ...svg.matchAll(/<div class="jam-element (\w+)"[^>]*>([\s\S]*?)<\/div>/gi),
+    ];
+    for (const m of elements) {
+      const label =
+        m[1] === 'pectin'
+          ? 'ペクチン'
+          : m[1] === 'acid'
+            ? '酸'
+            : m[1] === 'sugar'
+              ? '糖分'
+              : m[1];
+      lines.push(`- **${label}**: ${htmlToMarkdown(m[2])}`);
+    }
+    const center = svg.match(/<div class="jam-center"[^>]*>([\s\S]*?)<\/div>/i);
+    if (center) lines.push(`- **ゲル化の条件**: ${htmlToMarkdown(center[1])}`);
+    return lines.join('\n');
+  }
+
+  const h4Blocks = [
     ...svg.matchAll(
-      /<div class="fruit-type[^"]*"[^>]*>([\s\S]*?)<\/div>/gi
+      /<h4[^>]*>([\s\S]*?)<\/h4>\s*<p[^>]*>([\s\S]*?)<\/p>\s*<ul>([\s\S]*?)<\/ul>/gi
     ),
   ];
-  const parseColumn = (chunk) => {
-    const colLines = [];
-    const h4 = chunk.match(/<h4[^>]*>([\s\S]*?)<\/h4>/i);
-    if (h4) colLines.push(`#### ${htmlToMarkdown(h4[1])}`);
-    const p = chunk.match(/<p[^>]*>([\s\S]*?)<\/p>/i);
-    if (p) {
-      const t = htmlToMarkdown(p[1]);
-      if (t) colLines.push(t);
-    }
-    const lis = [...chunk.matchAll(/<li[^>]*>([\s\S]*?)<\/li>/gi)];
-    for (const li of lis) {
-      colLines.push(`- ${htmlToMarkdown(li[1])}`);
-    }
-    return colLines;
-  };
-
-  if (columns.length > 0) {
-    for (const col of columns) {
-      lines.push(...parseColumn(col[1]));
+  if (h4Blocks.length > 0) {
+    for (const m of h4Blocks) {
+      lines.push(`#### ${htmlToMarkdown(m[1])}`);
+      lines.push(htmlToMarkdown(m[2]));
+      const lis = [...m[3].matchAll(/<li[^>]*>([\s\S]*?)<\/li>/gi)];
+      for (const li of lis) {
+        lines.push(`- ${htmlToMarkdown(li[1])}`);
+      }
       lines.push('');
     }
     return lines.join('\n').trim();
