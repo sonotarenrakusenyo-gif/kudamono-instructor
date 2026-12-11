@@ -164,7 +164,6 @@
         <div class="section-nav-footer-grid">
           <a class="nav-btn" href="#" data-nav="home">🏠 トップに戻る</a>
           ${getAdjacentChapter(chapterId, -1)}
-          ${getAdjacentChapter(chapterId, 1, { emphasize: true })}
         </div>
       </div>
     `;
@@ -216,7 +215,6 @@
         <div class="section-content">
           ${sec.blocks.map(renderBlock).join('')}
         </div>
-        ${idx >= ch.sections.length - 1 ? renderChapterNextCta(ch.id) : ''}
         ${renderSectionNavBar(
           `<a class="nav-btn" href="#" data-nav="chapter" data-chapter="${ch.id}">📖 第${ch.number}章に戻る</a>`,
           renderSectionStepNav(ch, idx)
@@ -693,9 +691,6 @@
       parts.push(
         `<a class="nav-btn" href="#" data-nav="section" data-chapter="${ch.id}" data-section="${next.id}">${nextLabel}</a>`
       );
-    } else {
-      const nextCh = getAdjacentChapter(ch.id, 1, { emphasize: true });
-      if (nextCh) parts.push(nextCh);
     }
     return parts.join('');
   }
