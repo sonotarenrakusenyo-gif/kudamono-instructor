@@ -538,6 +538,12 @@ const TEXTBOOK = {
               variant: 'tip',
               title: '通年・キウイ',
               text: 'バナナ、オレンジ、グレープフルーツ、パイナップル、アボカドは表のとおり<strong>通年</strong>です。キウイは<strong>国産</strong>は表のメイン12月・11〜3月、初夏〜秋は南半球輸入で周年並ぶことが多いです。'
+            },
+            {
+              type: 'callout',
+              variant: 'important',
+              title: '季節別おさらい（春・夏・秋・冬）',
+              text: '「<strong>春の果物は？</strong>」などは、表の<strong>メイン月・幅</strong>から季節に振り分けて答えます（気象庁の<strong>3〜5月＝春、6〜8月＝夏、9〜11月＝秋、12〜2月＝冬</strong>）。<strong>通年品</strong>（バナナ・オレンジ・GF・パイナップル・アボカド）は季節の枠外です（上の通年・キウイを参照）。<br><br><strong>春の果物</strong><br>・<strong>イチゴ</strong> … メイン3月・3〜5月（試験は春で答える）<br>・<strong>甘夏</strong>（夏みかん）… 3〜4月<br>・春〜初夏の<strong>柑橘</strong> … せとか・はるみ（2〜4月）、清見オレンジ（4〜5月）<br>・<strong>ビワ</strong> … 4〜6月（メイン5月）<br><br><strong>夏の果物</strong><br>・<strong>サクランボ・ウメ・アンズ</strong> … 5〜7月（メイン6月前後）<br>・<strong>早生みかん</strong> … 6月のみ（≠温州みかん）<br>・<strong>モモ・スモモ・ブルーベリー</strong> … 7〜8月<br>・<strong>スイカ・メロン</strong> … 7〜8月<br>・<strong>マンゴー・グァバ</strong> … 7〜9月／8〜9月<br>・<strong>アセロラ</strong> … 5〜8月<br><br><strong>秋の果物</strong><br>・<strong>ブドウ</strong> … 8〜10月（メイン9月）<br>・<strong>和梨</strong> … 8〜11月（メイン10月）<br>・<strong>イチジク・栗・プルーン</strong> … 9〜10月<br>・<strong>カキ・洋梨</strong> … 10〜11月／10〜12月<br>・<strong>リンゴ</strong> … 店頭は10〜12月が中心（メイン12月・品種により10月から）<br><br><strong>冬の果物</strong><br>・<strong>温州みかん</strong> … 10〜1月（メイン12月）<br>・<strong>冬柑橘</strong> … デコポン・伊予柑・ポンカン・いよかん・ハッサク・金柑など（1〜3月が目立つ）<br>・<strong>リンゴ</strong> … メイン12月・幅10〜12月（貯蔵りんご含む）<br>・<strong>キウイ（国産）</strong> … 11〜3月（メイン12月）<br>・<strong>レモン・ユズ</strong> … 11〜3月／11〜12月'
             }
           ]
         }
