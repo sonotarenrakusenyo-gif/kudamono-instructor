@@ -513,7 +513,13 @@ const TEXTBOOK = {
               type: 'callout',
               variant: 'important',
               title: 'リンゴの旬',
-              text: '試験では表の<strong>1行だけ</strong>：<strong>メイン12月・幅10〜12月</strong>（年末の店頭イメージ）。<strong>収穫のピークは多くが11月</strong>ですが、ふじなどは貯蔵・出荷で<strong>12月がいちばん並ぶ</strong>イメージなのでメインを12月にしています。品種別の月は<strong>店頭の目安</strong>（統計の収穫量月とは限りません）。<br><br>・<strong>つがる・秋映</strong> … メイン10月・幅10月（早生。初秋）<strong>つがる＝栽培面積2位目安の早生種</strong>（特産果樹生産動態調査）<br>・<strong>ふじ</strong> … メイン11月・幅10〜12月（収穫11月、店頭は11〜12月が中心）<br>・<strong>王林・シナノゴールド</strong> … メイン11月・幅11〜12月<br>・<strong>貯蔵出荷品</strong>（ふじ系など） … メイン12月・幅12〜1月（冷蔵からの出荷で年末年始店頭）<br><br>「リンゴ＝11月だけ」と覚えないこと。試験の1行答えは<strong>メイン12月・10〜12月</strong>、収穫の話では11月が盛りとセットで理解します。'
+              text: '試験では表の<strong>1行だけ</strong>：<strong>メイン12月・幅10〜12月</strong>（味・流通のメインは10〜12月の店頭イメージ）。<br><br><strong>りんご全体</strong><br>・<strong>収穫</strong> … 極早生→早生→中生→晩生のリレーで、おおむね<strong>8月上旬〜12月上旬頃</strong>まで続く<br>・<strong>店頭の旬（食べ頃）</strong> … 主に<strong>10〜12月</strong>（品種・産地で前後）<br>・<strong>1月〜夏</strong> … 主に<strong>貯蔵りんご</strong>（冷蔵・CA貯蔵からの出荷）<br><br><strong>ふじ</strong>（晩生・生産量比大）<br>・<strong>メイン11〜12月</strong>（産地により10月下旬から収穫開始〜食べ頃は1月頃まで並ぶことも）<br>・<strong>11月</strong> … 収穫本格化の<strong>シャキ感</strong>が目立つ<br>・<strong>12月</strong> … 寒さで糖度・蜜入り・贈答需要が増し、<strong>上等品・特選</strong>の品揃えが目立ちやすい<br><br>早生の目安：<strong>つがる・秋映</strong> … 10月／晩生の<strong>王林・シナノゴールド</strong> … 11〜12月。試験の1行は表のとおり、品種別は接客用の目安です。'
+            },
+            {
+              type: 'callout',
+              variant: 'tip',
+              title: '収穫時期と店頭の時期',
+              text: 'リンゴは<strong>収穫した月＝そのまま食べ頃の月</strong>とは限りません。貯蔵・出荷計画により、晩生品種は収穫後に並ぶ月がずれることがあります（上記のふじ・貯蔵出荷が典型）。出典は一般の産地・流通情報です。'
             },
             {
               type: 'callout',
