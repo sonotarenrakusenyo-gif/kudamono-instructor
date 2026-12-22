@@ -20,11 +20,19 @@ Geminiで作成した試験対策テキストを、教科書風のインタラ�
 ## ファイル構成
 
 ```
-index.html       … メインHTML
-css/style.css    … 教科書風スタイル
-js/content.js    … 全6章のコンテンツデータ
-js/app.js        … ナビゲーション・復習リスト機能
+index.html       … 認定試験対策テキスト（本番）
+mc.html          … MC・トーク＆目利き版（別製品・content-mc.js）
+css/style.css    … 教科書風スタイル（両版共通）
+js/content.js    … 試験対策コンテンツ
+js/content-mc.js … MC再構成コンテンツ
+js/app.js        … ナビゲーション・復習リスト（TEXTBOOK を共有）
 ```
+
+### MC版の開き方
+
+- ローカル: `http://localhost:8080/mc.html`（静的サーバー起動後）
+- プレビュー: PR の Vercel デプロイで `/mc.html`
+- 本番 `index.html` / `content.js` は**変更しない**（試験対策サイトは従来どおり）
 
 ## 公開URL
 
